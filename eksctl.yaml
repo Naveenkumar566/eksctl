@@ -1,5 +1,3 @@
-# spot-cluster.yaml
-
 apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 
@@ -8,7 +6,28 @@ metadata:
   region: us-west-2
 
 managedNodeGroups:
-- name: spot
-  instanceTypes: ["c5.large"," m5.large","t3.large","c5a.large"]
-  spot: true
-  desiredCapacity: 2
+  - name: spot
+    instanceTypes:
+      - c5.large
+      - m5.large
+      - t3.large
+      - c5a.large
+    spot: true
+    desiredCapacity: 2
+
+
+
+# spot-cluster.yaml
+
+# apiVersion: eksctl.io/v1alpha5
+# kind: ClusterConfig
+
+# metadata:
+#   name: roboshop
+#   region: us-west-2
+
+# managedNodeGroups:
+# - name: spot
+#   instanceTypes: ["c5.large"," m5.large","t3.large","c5a.large"]
+#   spot: true
+#   desiredCapacity: 2
